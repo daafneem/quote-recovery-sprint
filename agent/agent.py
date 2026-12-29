@@ -52,3 +52,32 @@ if __name__ == "__main__":
     print(morning_brief(quotes, today))
     leak = sum(q.value_eur for q in quotes if not q.replied)
     print(f"\nOpen quote value at risk: €{leak:,}")
+
+# --- Lead intake v0.2 ---
+@dataclass
+class Enquiry:
+    name: str
+    message: str
+    channel: str = "WhatsApp"
+    language: str = "en"
+
+def qualify(enquiry: Enquiry) -> dict:
+    text = enquiry.message.lower()
+    urgent = any(w in text for w in ["leak", "burst", "emergency", "urgent", "fuga", "urgente"])
+    has_job = any(w in text for w in ["bathroom", "kitchen", "renovation", "paint", "terrace", "baño", "cocina"])
+    return {"urgent": urgent, "job_identified": has_job, "needs_photos": True, "needs_location": "in " not in text}
+
+def first_reply(enquiry: Enquiry) -> str:
+    q = qualify(enquiry)
+    if q["urgent"]:
+        return f"Hi {enquiry.name}, that sounds urgent — I'm alerting the owner now. Send a photo and your address, please."
+    return (f"Hi {enquiry.name}, thanks for reaching out. Two quick things so we can quote fast: "
+            f"where is the job, and can you send 2-3 photos? We reply with next steps today.")
+
+if __name__ == "__main__":
+    print("\n--- Lead intake (reply in under 5 minutes) ---")
+    for e in [Enquiry("Mikael", "Hi, need a bathroom renovation quote. Can someone come this week?"),
+              Enquiry("Lucia", "Emergency, pipe leak in kitchen!", language="en")]:
+        print(f"\n{e.channel} from {e.name}: \"{e.message}\"")
+        print(f"Agent reply (<5 min): \"{first_reply(e)}\"")
+        print(f"Qualified: {qualify(e)}")

@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Follow-Up Fortune — Ghosted Quote Calculator</title>
+<style>body{font-family:system-ui;margin:0;background:#0b0b0f;color:#fff}main{max-width:720px;margin:auto;padding:48px 20px}h1{font-size:44px;line-height:1.05}.accent{color:#7CFC9A}label{display:block;margin:22px 0 6px;font-weight:600}input{width:100%;padding:14px;font-size:18px;border-radius:10px;border:1px solid #333;background:#17171f;color:#fff}.result{background:#17171f;border:1px solid #2c2c38;border-radius:16px;padding:24px;margin-top:28px}.big{font-size:42px;font-weight:800;color:#7CFC9A}small{color:#aaa}</style></head>
+<body><main><h1>Your quotes aren't losing.<br><span class="accent">Your follow-up is.</span></h1>
+<p>How much money is sitting in ghosted quotes right now?</p>
+<label>Quotes you send per month</label><input id="quotes" type="number" value="20">
+<label>Average job value (€)</label><input id="value" type="number" value="2500">
+<label>% of quotes you never follow up</label><input id="ghosted" type="number" value="60">
+<label>% of followed-up quotes that close</label><input id="close" type="number" value="25">
+<div class="result"><div>Money left on the table</div><div class="big" id="out"></div><p id="detail"></p><small>Estimate only. One recovered job usually pays for the system.</small></div>
+<p>Built by <a style="color:#7CFC9A" href="https://github.com/daafneem">Dafne Meneses</a> — Quote Recovery Sprint for trades firms.</p></main>
+<script>const f=n=>'€'+Math.round(n).toLocaleString('en-GB');function calc(){let q=+quotes.value,v=+value.value,g=+ghosted.value/100,c=+close.value/100;let monthly=q*g*c*v;out.textContent=f(monthly)+'/month';detail.textContent=`That's ${f(monthly*12)} a year — from quotes you already sent, to people who already asked.`}document.querySelectorAll('input').forEach(i=>i.oninput=calc);calc()</script></body></html>

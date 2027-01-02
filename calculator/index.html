@@ -1,27 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Follow-Up Fortune — Ghosted Quote Calculator</title>
-<style>body{font-family:system-ui;margin:0;background:#0b0b0f;color:#fff}main{max-width:720px;margin:auto;padding:48px 20px}h1{font-size:44px;line-height:1.05}.accent{color:#7CFC9A}label{display:block;margin:22px 0 6px;color:#ccc}input{width:100%;padding:14px;font-size:18px;border-radius:12px;border:1px solid #333;background:#16161d;color:#fff;box-sizing:border-box}.result{background:#14532d;border-radius:20px;padding:24px;margin-top:28px}.big{font-size:48px;font-weight:800}.cta{display:inline-block;background:#7CFC9A;color:#000;font-weight:800;padding:16px 24px;border-radius:999px;text-decoration:none;margin:18px 10px 0 0}.ghost{background:transparent;color:#7CFC9A;border:2px solid #7CFC9A}small{color:#d6ffe0}</style></head>
-<body><main><h1>Your quotes aren't losing. <span class="accent">Your follow-up is.</span></h1>
-<p>Put your numbers in. See what ghosted quotes cost you.</p>
-<label>Quotes you send per month</label><input id="quotesPerMonth" type="number" value="20" min="0">
-<label>Average job value (€)</label><input id="jobValueEur" type="number" value="2500" min="0">
-<label>% of quotes you never follow up</label><input id="ghostedPct" type="number" value="60" min="0" max="100">
-<label>% of followed-up quotes that close</label><input id="closePct" type="number" value="25" min="0" max="100">
-<div class="result"><div>Money left on the table</div><div class="big" id="monthlyOut">€7,500/month</div><p id="detailOut"></p><small>Estimate only. Assumes followed-up quotes close at your rate above. One recovered job can pay for the system: founding €1,500 setup + €299/mo.</small></div>
-<a class="cta" href="mailto:dafneemeneses@gmail.com?subject=Quote%20Leak%20Audit">Book a free Quote Leak Audit</a>
-<a class="cta ghost" href="../demo/">See Never Ghosted demo</a>
-</main>
-<script>
-const fmt=n=>'€'+Math.round(n).toLocaleString('en-GB');
-function calc(){
-  const q=parseFloat(document.getElementById('quotesPerMonth').value)||0;
-  const v=parseFloat(document.getElementById('jobValueEur').value)||0;
-  const g=(parseFloat(document.getElementById('ghostedPct').value)||0)/100;
-  const c=(parseFloat(document.getElementById('closePct').value)||0)/100;
-  const monthly=q*g*c*v;
-  document.getElementById('monthlyOut').textContent=fmt(monthly)+'/month';
-  document.getElementById('detailOut').textContent="That's "+fmt(monthly*12)+" a year — from quotes you already sent, to people who already asked.";
-}
-document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
-calc();
-</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Follow-Up Fortune Calculator</title><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#07090c;color:#f4f6f8}.wrap{max-width:760px;margin:auto;padding:28px 18px}h1{font-size:clamp(36px,7vw,60px);letter-spacing:-.04em;line-height:.95}.card{background:#0e131a;border:1px solid #222b37;border-radius:20px;padding:22px}label{display:block;color:#aab4c0;margin:16px 0 6px}input{width:100%;background:#07090c;border:1px solid #2a3340;color:#fff;border-radius:12px;padding:14px;font:inherit}.out{font-size:44px;font-weight:900;color:#b6ff5e;margin-top:22px}a{background:#b6ff5e;color:#071006;text-decoration:none;font-weight:900;padding:14px 18px;border-radius:999px;display:inline-block;margin:14px 8px 0 0}a.ghost{background:transparent;color:#fff;border:1px solid #2a3340}.small{color:#8b96a5;line-height:1.5}</style></head><body><main class="wrap"><h1 id="title">Follow-Up Fortune</h1><p class="small">Your quotes aren’t losing. Your follow-up is.</p><div class="card">
+<label>Quotes you send per month</label><input id="q" type="number" value="20">
+<label>Average job value (€)</label><input id="v" type="number" value="2500">
+<label>% of quotes you never follow up</label><input id="g" type="number" value="60">
+<label>% of followed-up quotes that close</label><input id="c" type="number" value="25">
+<div class="out" id="out">€7,500/month</div><p id="detail"></p>
+<a href="../audit/">Run my real Quote Leak Audit →</a><a class="ghost" href="../demo/">Talk to Never Ghosted</a>
+<p class="small">Estimate only. One recovered job can pay for the system: founding €1,500 setup + €299/mo.</p></div></main>
+<script>const p=new URLSearchParams(location.search);if(p.get('company'))document.getElementById('title').textContent=p.get('company')+', Follow-Up Fortune';
+const fmt=n=>'€'+Math.round(n||0).toLocaleString('en-GB');
+function calc(){let q=+document.getElementById('q').value||0,v=+document.getElementById('v').value||0,g=(+document.getElementById('g').value||0)/100,c=(+document.getElementById('c').value||0)/100,m=q*g*c*v;document.getElementById('out').textContent=fmt(m)+'/month';document.getElementById('detail').textContent='That is '+fmt(m*12)+' a year — from quotes you already sent, to people who already asked.'}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();</script></body></html>

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quote Leak Audit — your quotes, your numbers</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#07090c;color:#f4f6f8}a{color:#b6ff5e}.wrap{max-width:900px;margin:auto;padding:28px 18px 60px}.badge{border:1px solid #2a3340;border-radius:999px;padding:6px 12px;color:#b6ff5e;font-size:13px;display:inline-block}h1{font-size:clamp(36px,7vw,62px);letter-spacing:-.04em;line-height:.95;margin:18px 0}.sub{color:#aab4c0;font-size:18px;line-height:1.5}.card{background:#0e131a;border:1px solid #222b37;border-radius:20px;padding:20px;margin:20px 0}textarea{width:100%;min-height:180px;background:#07090c;color:#fff;border:1px solid #2a3340;border-radius:14px;padding:14px;font:inherit}button{background:#b6ff5e;color:#071006;border:0;border-radius:999px;padding:14px 20px;font-weight:800;cursor:pointer;margin:6px 6px 0 0}button.ghost{background:#1a232f;color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.stat{background:#07090c;border:1px solid #222b37;border-radius:16px;padding:16px}.stat b{font-size:30px;display:block;color:#b6ff5e}.small{color:#8b96a5;line-height:1.5}pre{white-space:pre-wrap;background:#07090c;border:1px solid #222b37;border-radius:14px;padding:14px;line-height:1.5}.cta a{background:#b6ff5e;color:#071006;text-decoration:none;font-weight:800;padding:14px 18px;border-radius:999px;display:inline-block;margin-right:8px}
+</style></head><body><main class="wrap"><span class="badge">BROWSER-ONLY — your data never leaves this page</span>
+<h1 id="title">Quote Leak Audit.</h1><p class="sub">Paste your last quotes. One per line: <b>Customer, job, € value, days since sent, followed up? yes/no</b>. Get open value, ghosted money, and your Day 2 / 5 / 10 plan in 90 seconds.</p>
+<div class="card"><textarea id="data">Mikael, bathroom renovation, 8400, 6, no
+Sofia, kitchen, 5200, 3, no
+Jussi, terrace, 12000, 11, yes
+Lucia, leak repair, 950, 1, no
+Anders, HVAC install, 6800, 8, no</textarea>
+<button id="run">Run my audit →</button><button class="ghost" id="share">Copy shareable summary</button>
+<div id="out"></div></div>
+<p class="cta"><a href="../demo/">Talk to Never Ghosted</a><a href="mailto:dafneemeneses@gmail.com?subject=Quote%20Leak%20Audit">Book audit with Dafnee</a></p>
+<p class="small">Estimate only. Assumes followed-up quotes close at 25% unless you change the story with real numbers. No fake proof.</p></main>
+<script>
+const q=new URLSearchParams(location.search);if(q.get('company'))document.title=q.get('company')+' Quote Leak Audit',document.getElementById('title').textContent=q.get('company')+', where is money leaking?';
+const fmt=n=>'€'+Math.round(n).toLocaleString('en-GB');let summary='';
+function run(){let rows=document.getElementById('data').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{let p=l.split(',').map(x=>x.trim());return{name:p[0]||'Customer',job:p[1]||'job',val:parseFloat((p[2]||'').replace(/[^0-9.]/g,''))||0,days:parseInt(p[3])||0,followed:/yes|kyllä|ja|sí|si/i.test(p[4]||'')}}).filter(r=>r.val>0);
+let open=rows.reduce((a,r)=>a+r.val,0),ghost=rows.filter(r=>!r.followed),ghostVal=ghost.reduce((a,r)=>a+r.val,0),atRisk=ghostVal*.25;
+let plan=rows.map(r=>{let next=r.days>=10?'Day 10 final close':r.days>=5?'Day 5 objection check':r.days>=2?'Day 2 check-in':'Day 2 scheduled';return`${r.name} — ${r.job} — ${fmt(r.val)} — ${r.days}d — ${next}`}).join('\n');
+let drafts=ghost.slice(0,3).map(r=>`Hi ${r.name}, quick check on your ${r.job} quote (${fmt(r.val)}). Want me to split it, phase it, or keep it open 30 days?`).join('\n\n');
+summary=`Quote Leak Audit${q.get('company')?' for '+q.get('company'):''}: ${rows.length} quotes, ${fmt(open)} open, ${ghost.length} never followed up (${fmt(ghostVal)}), ~${fmt(atRisk)} at risk. Plan: Day 2 check-in, Day 5 objection, Day 10 close.`;
+document.getElementById('out').innerHTML=`<div class="grid" style="margin-top:18px"><div class="stat"><b>${fmt(open)}</b>open quote value</div><div class="stat"><b>${ghost.length}/${rows.length}</b>never followed up</div><div class="stat"><b>${fmt(ghostVal)}</b>ghosted value</div><div class="stat"><b>${fmt(atRisk)}</b>at risk at 25% close</div></div><h3>Your Day 2 / 5 / 10 plan</h3><pre>${plan}</pre><h3>Draft messages ready for owner approval</h3><pre>${drafts||'All followed up. Protect the streak.'}</pre>`}
+document.getElementById('run').onclick=run;document.getElementById('share').onclick=async()=>{run();try{await navigator.clipboard.writeText(summary+'\nhttps://daafneem.github.io/quote-recovery-sprint/audit/');alert('Summary copied')}catch(e){prompt('Copy summary',summary)}};run();
+</script></body></html>

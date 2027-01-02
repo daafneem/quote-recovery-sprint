@@ -1,35 +1,42 @@
 # Quote Recovery Sprint
 
-Trades firms lose jobs they already quoted. Not on price. On follow-up.
+Your quotes aren't losing. Your follow-up is.
 
-This system answers every enquiry in under 5 minutes and follows up every quote on day 2, 5 and 10. Owner approves anything sensitive. Installed in 14 days.
+Done-for-you lead and quote follow-up for trades firms. Every enquiry answered in under 5 minutes. Every quote followed up on **day 2, 5 and 10** — until the customer says yes or no. Owner approves anything sensitive. Installed in 14 days.
 
 ## See it in 10 seconds
 
-[![Follow-Up Fortune calculator](assets/follow-up-fortune.svg)](https://daafneem.github.io/quote-recovery-sprint/calculator/)
+- **Calculator:** https://daafneem.github.io/quote-recovery-sprint/calculator/ — what ghosted quotes cost you
+- **Demo:** https://daafneem.github.io/quote-recovery-sprint/demo/ — Never Ghosted, simulated, fake data, real workflow
+- **Landing:** https://daafneem.github.io/quote-recovery-sprint/
 
-**[Try the calculator](https://daafneem.github.io/quote-recovery-sprint/calculator/)** — 20 quotes a month, €2,500 average job, 60% never followed up, 25% close rate = **€7,500/month left on the table.**
+## The offer
 
-[![Never Ghosted simulated demo](assets/never-ghosted-demo.svg)](https://daafneem.github.io/quote-recovery-sprint/demo/)
+**Founding: €1,500 setup + €299/mo, 50% upfront.**
 
-**[Watch the demo](https://daafneem.github.io/quote-recovery-sprint/demo/)** — simulated, fake data, real workflow: enquiry at 21:47, site visit booked, €8,400 quote, follow-ups day 3 and 6, deposit sent.
+Includes: lead intake under 5 minutes, quote follow-up day 2/5/10, site-visit reminders, review ask, owner morning brief, approval guardrails, done-for-you setup in WhatsApp/email you already use.
 
-## The system
-- Enquiry answered in under 5 minutes, WhatsApp and email
-- Quote follow-up day 2 / 5 / 10, owner-approved
-- Site-visit confirmations and reminders
-- Review and referral ask after the job
-- Owner morning brief: what came in, what needs a human
+Guarantee: if fewer than 10 quote follow-ups / qualified conversations are recovered in the first 30 days, we work free until they are. You supply leads/quotes and approve within 24h.
 
-## Offer
-Founding cohort: €1,500 setup + €299/month, 50% upfront. Fewer than 10 recovered follow-ups or qualified conversations in 30 days, we work free until we hit it.
+**Next step:** [Book a free Quote Leak Audit](mailto:dafneemeneses@gmail.com?subject=Quote%20Leak%20Audit)
 
-## Status — honest version
-- [x] Calculator and simulated demo live
+## How it works
+
+| Day | What happens |
+|---|---|
+| 0 | Enquiry answered, site visit booked |
+| 2 | Follow-up 1, owner approved |
+| 5 | Follow-up 2, price/timing objection handled |
+| 10 | Follow-up 3, clear yes/no, loss reason logged |
+
+## Status — honest
+
+- [x] Calculator live
+- [x] Simulated demo live
+- [x] Agent code v0.2 in `agent/`
 - [ ] First pilot baseline measured
-- [ ] First agent live
-- [ ] Case study with numbers
+- [ ] First client case study with numbers
 
-No pilot results yet. That is the next thing being built, in public.
+No fake proof. Results published when real.
 
-Built by [Dafne Meneses](https://github.com/daafneem). Helsinki / Stockholm. English and Spanish.
+Free front door: [Toolbelt Sales Skills](https://github.com/daafneem/toolbelt-sales-skills)
